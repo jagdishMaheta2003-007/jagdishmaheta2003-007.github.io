@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jagdish Maheta — Data Science & AI/ML Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#C9A84C;--gold-dark:#8B6914;
+  --ink:#1A1A1A;--muted:#6B6B6B;--bg:#FAFAF8;
+  --card:#FFFFFF;--border:rgba(201,168,76,0.2);--border-strong:rgba(201,168,76,0.45);
+}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#F0EDE4;--muted:#A8A49A;--bg:#111110;--card:#1C1B18;
+  --border:rgba(201,168,76,0.15);--border-strong:rgba(201,168,76,0.35);}
+}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;}
+.wrap{max-width:780px;margin:0 auto;padding:0 2rem;}
+
+/* HERO */
+.hero{padding:3.5rem 0 2.5rem;border-bottom:0.5px solid var(--border-strong);position:relative;}
+.hero::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(to bottom,transparent,var(--gold),transparent);}
+.eyebrow{font-size:10px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;}
+.avatar-row{display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;}
+.avatar{width:72px;height:72px;border-radius:50%;border:1.5px solid var(--border-strong);overflow:hidden;flex-shrink:0;}
+.avatar img{width:100%;height:100%;object-fit:cover;}
+.name{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;line-height:1.1;}
+.name span{color:var(--gold);}
+.role{font-size:13px;color:var(--muted);margin-top:4px;letter-spacing:0.03em;}
+.bio{font-size:15px;line-height:1.85;color:var(--muted);max-width:580px;margin-bottom:2rem;}
+.links{display:flex;gap:10px;flex-wrap:wrap;}
+.link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--gold-dark);text-decoration:none;padding:8px 18px;border:0.5px solid var(--border-strong);border-radius:2px;transition:background 0.15s;}
+.link:hover{background:rgba(201,168,76,0.08);}
+
+/* SECTIONS */
+.section{padding:2.5rem 0;border-bottom:0.5px solid var(--border);}
+.sec-label{font-size:10px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:12px;}
+.sec-label::after{content:'';flex:1;height:0.5px;background:var(--border);}
+
+/* FEATURED PROJECT */
+.proj-featured{background:var(--card);border:1.5px solid var(--border-strong);border-radius:3px;padding:1.5rem;margin-bottom:12px;position:relative;overflow:hidden;}
+.proj-featured::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(to right,var(--gold),transparent);}
+.featured-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);background:rgba(201,168,76,0.1);padding:3px 10px;border-radius:2px;margin-bottom:1rem;}
+.featured-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;}
+.featured-icon{width:38px;height:38px;border-radius:2px;background:rgba(201,168,76,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:0.65rem;}
+.featured-icon i{font-size:20px;color:var(--gold);}
+.featured-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--ink);margin-bottom:0.4rem;}
+.featured-desc{font-size:13px;line-height:1.75;color:var(--muted);max-width:440px;}
+.featured-actions{display:flex;flex-direction:column;gap:8px;flex-shrink:0;padding-top:4px;}
+.btn-live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#fff;background:#FF4B4B;padding:9px 20px;border-radius:2px;text-decoration:none;white-space:nowrap;transition:opacity 0.15s;}
+.btn-live:hover{opacity:0.88;}
+.pulse{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+.btn-repo{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--gold-dark);background:transparent;padding:9px 20px;border-radius:2px;text-decoration:none;border:0.5px solid var(--border-strong);white-space:nowrap;transition:background 0.15s;}
+.btn-repo:hover{background:rgba(201,168,76,0.08);}
+.featured-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:1rem;}
+.tag{font-size:10px;font-weight:500;color:var(--gold-dark);background:rgba(201,168,76,0.1);padding:3px 9px;border-radius:2px;}
+.tag-live{font-size:10px;font-weight:500;color:#b91c1c;background:rgba(255,75,75,0.1);padding:3px 9px;border-radius:2px;}
+
+/* PROJ GRID */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.proj{background:var(--card);border:0.5px solid var(--border);border-radius:2px;padding:1.25rem;text-decoration:none;display:block;transition:border-color 0.15s;}
+.proj:hover{border-color:var(--border-strong);}
+.proj-icon{width:32px;height:32px;border-radius:2px;background:rgba(201,168,76,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:0.7rem;}
+.proj-icon i{font-size:16px;color:var(--gold);}
+.proj-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:0.35rem;}
+.proj-desc{font-size:12px;line-height:1.65;color:var(--muted);margin-bottom:0.7rem;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;}
+.pill{background:var(--card);border:0.5px solid var(--border-strong);border-radius:2px;padding:8px 13px;font-size:12px;color:var(--ink);display:flex;align-items:center;gap:7px;}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+
+/* EXP */
+.exp-title{font-size:15px;font-weight:500;color:var(--ink);}
+.exp-meta{font-size:12px;color:var(--muted);margin-top:3px;margin-bottom:0.5rem;}
+.exp-desc{font-size:13px;line-height:1.75;color:var(--muted);}
+
+/* EDU */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.edu-card{background:var(--card);border:0.5px solid var(--border);border-radius:2px;padding:1.1rem;}
+.edu-degree{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px;}
+.edu-inst{font-size:11px;color:var(--muted);}
+.edu-year{font-size:10px;color:var(--gold);margin-top:7px;font-weight:500;}
+
+/* CERTS */
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.cert{background:var(--card);border:0.5px solid var(--border);border-radius:2px;padding:0.8rem 1rem;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:9px;}
+.cert i{color:var(--gold);font-size:15px;flex-shrink:0;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.contact{background:var(--card);border:0.5px solid var(--border);border-radius:2px;padding:1rem;display:flex;align-items:center;gap:12px;text-decoration:none;transition:border-color 0.15s;}
+.contact:hover{border-color:var(--border-strong);}
+.ci{width:36px;height:36px;border-radius:2px;background:rgba(201,168,76,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ci i{font-size:18px;color:var(--gold);}
+.cl{font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
+.cv{font-size:12px;color:var(--ink);margin-top:2px;word-break:break-all;}
+
+/* FOOTER */
+.footer{padding:2rem 0;display:flex;align-items:center;justify-content:space-between;}
+.fsig{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--gold);}
+.fcopy{font-size:11px;color:var(--muted);}
+
+@media(max-width:600px){
+  .featured-top{flex-direction:column;}
+  .featured-actions{flex-direction:row;}
+  .proj-grid,.edu-grid,.cert-grid,.contact-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">Portfolio · Data Science & AI/ML</div>
+    <div class="avatar-row">
+      <div class="avatar">
+        <img src="https://avatars.githubusercontent.com/u/230695043?v=4" alt="Jagdish Maheta">
+      </div>
+      <div>
+        <div class="name">Jagdish <span>Maheta</span></div>
+        <div class="role">ML Engineer &amp; Data Analyst · Ahmedabad, India</div>
+      </div>
+    </div>
+    <p class="bio">Detail-oriented Machine Learning Engineer and Data Analyst with hands-on experience in geospatial analysis, predictive modeling, and business intelligence. Skilled in Python, SQL, deep learning, and data visualization — translating complex datasets into actionable insights.</p>
+    <div class="links">
+      <a class="link" href="https://github.com/jagdishMaheta2003-007" target="_blank"><i class="ti ti-brand-github"></i> GitHub</a>
+      <a class="link" href="https://linkedin.com/in/jagdish-maheta-1a3ab6353" target="_blank"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+      <a class="link" href="mailto:jagdish.maheta2003@gmail.com"><i class="ti ti-mail"></i> Email</a>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section">
+    <div class="sec-label">Work Experience</div>
+    <div class="exp-title">Geospatial Analyst — Efficiency Experts Data Solutions LLP</div>
+    <div class="exp-meta">Oct 2025 – Present · India</div>
+    <div class="exp-desc">Feature extraction and CAD-based geospatial analysis on LiDAR/point cloud data using Digital Surveyor. Building and maintaining spatial datasets to identify regional patterns and support client-facing reporting.</div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section">
+    <div class="sec-label">Featured Projects</div>
+
+    <!-- FEATURED: Flight Fare -->
+    <div class="proj-featured">
+      <div class="featured-badge"><i class="ti ti-star" style="font-size:11px"></i>&nbsp;Live Deployment</div>
+      <div class="featured-top">
+        <div>
+          <div class="featured-icon"><i class="ti ti-plane"></i></div>
+          <div class="featured-name">Flight Fare Prediction</div>
+          <div class="featured-desc">Deep neural network (ANN) trained to forecast airline ticket prices with optimized RMSE. Deployed as a real-time interactive web app on Streamlit — enter route and travel details to get instant fare predictions.</div>
+          <div class="featured-tags">
+            <span class="tag">Python</span>
+            <span class="tag">ANN / Deep Learning</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">Scikit-Learn</span>
+            <span class="tag-live">⚡ Deployed</span>
+          </div>
+        </div>
+        <div class="featured-actions">
+          <a class="btn-live" href="https://flight-fare-predictor-isan9dbghfmda9crmkb9f5.streamlit.app/" target="_blank">
+            <span class="pulse"></span> Live Demo
+          </a>
+          <a class="btn-repo" href="https://github.com/jagdishMaheta2003-007/deployed-model-" target="_blank">
+            <i class="ti ti-brand-github"></i> Repository
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other projects -->
+    <div class="proj-grid">
+      <a class="proj" href="https://github.com/jagdishMaheta2003-007/Machine_Learning" target="_blank">
+        <div class="proj-icon"><i class="ti ti-users"></i></div>
+        <div class="proj-name">Customer Behavior Modeling</div>
+        <div class="proj-desc">Random Forest & XGBoost achieving ~90% accuracy; EDA and segmentation for improved targeting and retention.</div>
+        <span class="tag">Python · ML</span>
+      </a>
+      <a class="proj" href="https://github.com/jagdishMaheta2003-007/Power-Bi" target="_blank">
+        <div class="proj-icon"><i class="ti ti-chart-pie"></i></div>
+        <div class="proj-name">UPI Transactions Dashboard</div>
+        <div class="proj-desc">Interactive dashboard analyzing 500K+ transactions across PhonePe, GPay &amp; Paytm for volume and failure insights.</div>
+        <span class="tag">Power BI · SQL</span>
+      </a>
+      <a class="proj" href="https://github.com/jagdishMaheta2003-007/Power-Bi" target="_blank">
+        <div class="proj-icon"><i class="ti ti-shield-check"></i></div>
+        <div class="proj-name">Insurance Claims Intelligence</div>
+        <div class="proj-desc">DAX-driven analytics tracking claim ratios, premiums, and risk segments across customer demographics.</div>
+        <span class="tag">Power BI · DAX</span>
+      </a>
+      <a class="proj" href="https://github.com/jagdishMaheta2003-007/Power-Bi" target="_blank">
+        <div class="proj-icon"><i class="ti ti-building-store"></i></div>
+        <div class="proj-name">Zomato Restaurant Dashboard</div>
+        <div class="proj-desc">Customer insights analyzing ratings, cuisines, and service types to surface pricing trends and satisfaction scores.</div>
+        <span class="tag">Power BI · Excel</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section">
+    <div class="sec-label">Skills & Tools</div>
+    <div class="skills-grid">
+      <div class="pill"><span class="dot"></span>Python</div>
+      <div class="pill"><span class="dot"></span>Machine Learning</div>
+      <div class="pill"><span class="dot"></span>Deep Learning</div>
+      <div class="pill"><span class="dot"></span>SQL / MySQL</div>
+      <div class="pill"><span class="dot"></span>Power BI</div>
+      <div class="pill"><span class="dot"></span>Tableau</div>
+      <div class="pill"><span class="dot"></span>TensorFlow / Keras</div>
+      <div class="pill"><span class="dot"></span>Scikit-Learn</div>
+      <div class="pill"><span class="dot"></span>NumPy / Pandas</div>
+      <div class="pill"><span class="dot"></span>Geospatial Analysis</div>
+      <div class="pill"><span class="dot"></span>LiDAR / Point Cloud</div>
+      <div class="pill"><span class="dot"></span>Streamlit</div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section">
+    <div class="sec-label">Education</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">Data Science Pro Program</div>
+        <div class="edu-inst">Fingertips Academy — Statistics, SQL, Python, ML, Power BI, Tableau</div>
+        <div class="edu-year">Completed 2025</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">B.Com — Accountancy &amp; Management</div>
+        <div class="edu-inst">M J College of Commerce, Maharaja Krishnakumarsinhji Bhavnagar University</div>
+        <div class="edu-year">Graduated 2023</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="section">
+    <div class="sec-label">Certifications</div>
+    <div class="cert-grid">
+      <div class="cert"><i class="ti ti-certificate"></i>Google Analytics (Individual)</div>
+      <div class="cert"><i class="ti ti-certificate"></i>Google Analytics Certification</div>
+      <div class="cert"><i class="ti ti-certificate"></i>Data Analysis with Python — IBM</div>
+      <div class="cert"><i class="ti ti-certificate"></i>Data Analysis with Python — Infosys</div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section">
+    <div class="sec-label">Connect</div>
+    <div class="contact-grid">
+      <a class="contact" href="mailto:jagdish.maheta2003@gmail.com">
+        <div class="ci"><i class="ti ti-mail"></i></div>
+        <div><div class="cl">Email</div><div class="cv">jagdish.maheta2003@gmail.com</div></div>
+      </a>
+      <a class="contact" href="https://linkedin.com/in/jagdish-maheta-1a3ab6353" target="_blank">
+        <div class="ci"><i class="ti ti-brand-linkedin"></i></div>
+        <div><div class="cl">LinkedIn</div><div class="cv">jagdish-maheta-1a3ab6353</div></div>
+      </a>
+      <a class="contact" href="https://github.com/jagdishMaheta2003-007" target="_blank">
+        <div class="ci"><i class="ti ti-brand-github"></i></div>
+        <div><div class="cl">GitHub</div><div class="cv">jagdishMaheta2003-007</div></div>
+      </a>
+      <div class="contact">
+        <div class="ci"><i class="ti ti-map-pin"></i></div>
+        <div><div class="cl">Location</div><div class="cv">Ahmedabad, India</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="fsig">Jagdish Maheta</div>
+    <div class="fcopy">Data Science · AI/ML · Ahmedabad · 2025</div>
+  </div>
+
+</div>
+</body>
+</html>
